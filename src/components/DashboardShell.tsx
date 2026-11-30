@@ -13,7 +13,6 @@ import {
   Menu,
   Scissors,
   Settings,
-  Shield,
   UserCheck,
   Users,
   X,
@@ -106,14 +105,6 @@ export function DashboardShell({
           >
             <span>Página pública</span>
             <ExternalLink className="h-3.5 w-3.5" />
-          </Link>
-
-          <Link
-            href="/admin"
-            className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900"
-          >
-            <Shield className="h-3.5 w-3.5" />
-            <span>Admin Plataforma VAZ</span>
           </Link>
 
           {isAuthenticated && (

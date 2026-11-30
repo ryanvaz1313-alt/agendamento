@@ -3,9 +3,8 @@ import {
   ArrowRight,
   CalendarCheck,
   Check,
-  Lock,
-  Shield,
   Smartphone,
+  Shield,
   Sparkles,
 } from "lucide-react";
 import { VazLogo } from "@/components/brand/VazLogo";
@@ -20,7 +19,7 @@ const FEATURES = [
   {
     icon: Smartphone,
     title: "Link público mobile-first",
-    desc: "Seu cliente agenda em segundos em agende.vaztech.com.br/sua-empresa sem criar conta nem baixar aplicativo.",
+    desc: "Seu cliente agenda em segundos sem criar conta nem baixar aplicativo.",
   },
   {
     icon: Shield,
@@ -30,7 +29,7 @@ const FEATURES = [
   {
     icon: Sparkles,
     title: "Gestão completa e PWA",
-    desc: "Dashboard, agenda diária/semanal/mensal, clientes, equipe, financeiro, relatórios e arquitetura pronta para WhatsApp Cloud API.",
+    desc: "Dashboard, agenda diária/semanal/mensal, clientes, financeiro, relatórios e integração com WhatsApp Cloud API.",
   },
 ];
 
@@ -57,10 +56,10 @@ export default function LandingPage() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/dashboard"
+              href="/cadastro"
               className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
             >
-              <span>Abrir painel administrativo</span>
+              <span>Começar agora — é grátis</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
@@ -68,13 +67,6 @@ export default function LandingPage() {
               className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-50"
             >
               <span>Testar página pública</span>
-            </Link>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-xl px-4 py-3 text-sm font-medium text-zinc-600 transition hover:text-zinc-950"
-            >
-              <Lock className="h-4 w-4" />
-              <span>Plataforma VAZ</span>
             </Link>
           </div>
         </section>
