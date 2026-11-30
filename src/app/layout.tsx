@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { DemoBanner } from "@/components/DemoBanner";
 import { Navbar } from "@/components/Navbar";
@@ -9,11 +9,15 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "AgendaFácil | Sistema de Agendamento de Serviços",
-    template: "%s | AgendaFácil",
+    default: "VAZ Agendamento | Plataforma SaaS de Agendamentos Online",
+    template: "%s | VAZ Agendamento",
   },
   description:
-    "Plataforma de agendamento online com hora marcada para clínicas, barbearias, salões e estética.",
+    "VAZ Agendamento — SaaS multiempresa de agendamentos online para salões, barbearias, clínicas de estética e profissionais.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#2563EB",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -22,13 +26,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
   return (
     <html lang="pt-BR" className="h-full antialiased">
-      <body className="min-h-full font-sans text-stone-900">
+      <body className="min-h-full bg-zinc-50 font-sans text-zinc-950">
         <AgendamentoProvider initialToday={initialToday}>
           <Navbar />
           <DemoBanner supabaseConfigured={supabaseConfigured} />
-          <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-            {children}
-          </main>
+          {children}
         </AgendamentoProvider>
       </body>
     </html>
