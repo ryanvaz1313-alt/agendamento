@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/modules/agendamento/slots.test.ts"
+    "test": "node --experimental-strip-types --test src/modules/agendamento/slots.test.ts src/modules/assinaturas/plans.test.ts src/modules/relatorios/metrics.test.ts src/modules/whatsapp/service.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

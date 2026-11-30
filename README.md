@@ -1,21 +1,23 @@
-# AgendaFácil — Sistema de Agendamento de Serviços
+# VAZ Agendamento — VAZ Technologies
 
-Sistema web de agendamento com hora marcada para estabelecimentos de serviços (clínicas, barbearias, salões e estética), em português brasileiro (`pt-BR`), moeda BRL e fuso `America/Sao_Paulo`.
+SaaS comercial multiempresa de agendamentos online para salões de beleza, barbearias, manicures, clínicas de estética e profissionais autônomos (`pt-BR`, moeda BRL, fuso `America/Sao_Paulo`).
 
-## Stack
+## Identidade e Stack
 
-- **Framework:** Next.js 16 (App Router) + React 19 + TypeScript 5
-- **Estilização:** Tailwind CSS v4 + Lucide Icons
-- **Banco e Autenticação:** Supabase (`@supabase/ssr`, `@supabase/supabase-js`) + PostgreSQL com RLS
+- **Marca:** **VAZ** (destaque principal) + **AGENDAMENTO** (identificação do produto) — paleta azul (`#2563EB`), preto (`#09090B`) e branco (`#FFFFFF`).
+- **Stack:** Next.js 16 (App Router + `src/proxy.ts`), React 19, TypeScript 5, Tailwind CSS 4, Lucide Icons, Zod, Supabase (`@supabase/ssr`, `@supabase/supabase-js`) e PWA (`src/app/manifest.ts`).
 
-## Como rodar localmente
+## Executar localmente
 
 ```bash
 npm install
 npm run dev
 ```
 
-Acesse `http://localhost:3000`. Sem `.env.local`, o sistema roda em **modo demonstração local** (sem gravação em banco), permitindo testar o fluxo completo de agendamento online, cálculo de horários livres e painel da agenda.
+Acesse `http://localhost:3000`.
+
+- **Sem `.env.local`:** o sistema opera em modo demonstração local (dados armazenados apenas no navegador), sem autenticação real ou gravação em PostgreSQL.
+- **Com Supabase configurado:** copie `.env.example` para `.env.local`, preencha `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`, e aplique as migrations em ordem (`0001` → `0002` → `0003`). Nunca exponha `SUPABASE_SERVICE_ROLE_KEY` no frontend.
 
 ## Verificação
 
@@ -26,33 +28,17 @@ npm test
 npm run build
 ```
 
-## Estrutura inicial
+## Módulos e Rotas
 
-```text
-src/
-  app/
-    page.tsx              Visão geral e atalhos principais
-    agendar/page.tsx      Fluxo de agendamento online para clientes
-    agenda/page.tsx       Painel diário de atendimentos e status
-    servicos/page.tsx     Catálogo de serviços, profissionais e horários
-  components/
-    Navbar.tsx            Navegação principal
-    DemoBanner.tsx        Aviso de modo demonstração sem Supabase
-  lib/
-    supabase/             Configuração e clientes SSR/browser
-  modules/
-    agendamento/
-      types.ts            Tipos do domínio de agendamento
-      slots.ts            Motor de geração de horários e conflitos
-      slots.test.ts       Testes unitários (node:test)
-      demo-data.ts        Dados iniciais de demonstração
-supabase/
-  migrations/
-    0001_initial_agendamento.sql   Schema multiempresa e políticas RLS iniciais
-```
+- `/` — Landing institucional VAZ Agendamento e apresentação dos planos.
+- `/login`, `/cadastro`, `/onboarding` — Autenticação Supabase Auth e criação da empresa.
+- `/dashboard`, `/agenda`, `/clientes`, `/profissionais`, `/servicos`, `/financeiro`, `/relatorios`, `/configuracoes` — Painel administrativo multiempresa.
+- `/agendar/[slug]` — Página pública mobile-first personalizável (suporta subdomínio `agende.vaztech.com.br/[slug]` via `src/proxy.ts`).
+- `/admin` — Administração independente da plataforma VAZ (`platform_admins`, fail-closed).
 
-## Próximos passos sugeridos
+## Documentação Técnica
 
-1. Criar projeto no Supabase, aplicar `supabase/migrations/0001_initial_agendamento.sql` e preencher `.env.local` com base no `.env.example`.
-2. Criar RPC ou Server Action pública segura para reserva online com lock/validação contra conflito de horário no PostgreSQL.
-3. Adicionar login/cadastro para equipe e cadastro editável de serviços, profissionais e bloqueios.
+- [ARCHITECTURE.md](./ARCHITECTURE.md)
+- [DATABASE_PLAN.md](./DATABASE_PLAN.md)
+- [SECURITY.md](./SECURITY.md)
+- [ROADMAP.md](./ROADMAP.md)

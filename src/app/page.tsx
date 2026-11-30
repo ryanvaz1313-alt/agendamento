@@ -1,217 +1,191 @@
-"use client";
-
 import Link from "next/link";
 import {
   ArrowRight,
   CalendarCheck,
-  CalendarDays,
-  Clock,
-  MapPin,
-  Phone,
-  Scissors,
-  Users,
+  Check,
+  Lock,
+  Shield,
+  Smartphone,
+  Sparkles,
 } from "lucide-react";
-import {
-  formatCurrencyBRL,
-  formatHourFromIso,
-  getDateStringFromIso,
-} from "@/modules/agendamento/slots";
-import { useAgendamentoStore } from "@/modules/agendamento/store";
-import { STATUS_LABELS } from "@/modules/agendamento/types";
+import { VazLogo } from "@/components/brand/VazLogo";
+import { PLANS_CATALOG } from "@/modules/assinaturas/plans";
 
-export default function HomePage() {
-  const {
-    today,
-    estabelecimento,
-    servicos,
-    profissionais,
-    agendamentos,
-  } = useAgendamentoStore();
+const FEATURES = [
+  {
+    icon: CalendarCheck,
+    title: "Motor sem conflitos",
+    desc: "Validação de expediente da empresa, escala individual, intervalos e lock transacional no PostgreSQL contra double-booking.",
+  },
+  {
+    icon: Smartphone,
+    title: "Link público mobile-first",
+    desc: "Seu cliente agenda em segundos em agende.vaztech.com.br/sua-empresa sem criar conta nem baixar aplicativo.",
+  },
+  {
+    icon: Shield,
+    title: "Multiempresa com RLS",
+    desc: "Cada empresa possui dados, clientes, agenda e financeiro isolados por Row Level Security e autorização no servidor.",
+  },
+  {
+    icon: Sparkles,
+    title: "Gestão completa e PWA",
+    desc: "Dashboard, agenda diária/semanal/mensal, clientes, equipe, financeiro, relatórios e arquitetura pronta para WhatsApp Cloud API.",
+  },
+];
 
-  const agendamentosHoje = agendamentos
-    .filter(
-      (ag) =>
-        getDateStringFromIso(ag.inicio) === today && ag.status !== "cancelado"
-    )
-    .sort((a, b) => Date.parse(a.inicio) - Date.parse(b.inicio));
-
-  const receitaHojeCentavos = agendamentosHoje.reduce(
-    (total, item) => total + item.valorCentavos,
-    0
-  );
+export default function LandingPage() {
+  const planos = Object.values(PLANS_CATALOG);
 
   return (
-    <div className="space-y-8">
-      <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-          <div className="max-w-2xl space-y-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-800">
-              <CalendarCheck className="h-3.5 w-3.5" />
-              {estabelecimento.nome}
-            </span>
-            <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
-              Agendamento online simples para seus clientes e agenda organizada
-              para sua equipe.
-            </h1>
-            <p className="text-sm leading-relaxed text-stone-600 sm:text-base">
-              Estrutura inicial pronta para evoluir com autenticação e banco
-              PostgreSQL no Supabase. Teste agora a reserva de horários com
-              detecção automática de conflitos e acompanhe os atendimentos do
-              dia.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-stone-500 sm:text-sm">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-teal-700" />
-                {estabelecimento.endereco}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Phone className="h-4 w-4 text-teal-700" />
-                {estabelecimento.telefone}
-              </span>
-            </div>
+    <div className="min-h-screen bg-white text-zinc-950">
+      <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
+        <section className="mx-auto max-w-3xl text-center">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1 text-xs font-medium text-zinc-700">
+            <span className="h-2 w-2 rounded-full bg-blue-600" />
+            <span>VAZ Technologies • SaaS de Agendamentos Comerciais</span>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+          <h1 className="text-4xl font-black tracking-tight text-zinc-950 sm:text-5xl">
+            Agendamento online com precisão comercial para o seu negócio.
+          </h1>
+          <p className="mt-5 text-base leading-relaxed text-zinc-600 sm:text-lg">
+            <strong>VAZ Agendamento</strong> organiza horários, equipe,
+            clientes e receitas em uma plataforma rápida, multiempresa e
+            otimizada para celular.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/agendar"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800"
+              href="/dashboard"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
             >
-              <span>Novo agendamento</span>
+              <span>Abrir painel administrativo</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/agenda"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-700 transition hover:bg-stone-50"
+              href="/agendar/studio-vaz"
+              className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-50"
             >
-              <CalendarDays className="h-4 w-4" />
-              <span>Abrir agenda do dia</span>
+              <span>Testar página pública</span>
+            </Link>
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1.5 rounded-xl px-4 py-3 text-sm font-medium text-zinc-600 transition hover:text-zinc-950"
+            >
+              <Lock className="h-4 w-4" />
+              <span>Plataforma VAZ</span>
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
-          <div className="flex items-center justify-between text-stone-500">
-            <span className="text-xs font-medium uppercase tracking-wide">
-              Atendimentos hoje
-            </span>
-            <CalendarDays className="h-4 w-4 text-teal-700" />
-          </div>
-          <p className="mt-2 text-2xl font-bold text-stone-900">
-            {agendamentosHoje.length}
-          </p>
-          <p className="mt-1 text-xs text-stone-500">
-            Ativos para {today.split("-").reverse().join("/")}
-          </p>
-        </div>
+        <section className="mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map((feat) => {
+            const Icon = feat.icon;
+            return (
+              <div
+                key={feat.title}
+                className="rounded-2xl border border-zinc-200 bg-zinc-50/50 p-6"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-950 text-blue-400">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h2 className="mt-4 text-base font-bold text-zinc-950">
+                  {feat.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+                  {feat.desc}
+                </p>
+              </div>
+            );
+          })}
+        </section>
 
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
-          <div className="flex items-center justify-between text-stone-500">
-            <span className="text-xs font-medium uppercase tracking-wide">
-              Receita prevista
-            </span>
-            <Clock className="h-4 w-4 text-teal-700" />
-          </div>
-          <p className="mt-2 text-2xl font-bold text-stone-900">
-            {formatCurrencyBRL(receitaHojeCentavos)}
-          </p>
-          <p className="mt-1 text-xs text-stone-500">
-            Somente agendamentos não cancelados
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
-          <div className="flex items-center justify-between text-stone-500">
-            <span className="text-xs font-medium uppercase tracking-wide">
-              Serviços ativos
-            </span>
-            <Scissors className="h-4 w-4 text-teal-700" />
-          </div>
-          <p className="mt-2 text-2xl font-bold text-stone-900">
-            {servicos.filter((s) => s.ativo).length}
-          </p>
-          <p className="mt-1 text-xs text-stone-500">
-            Catálogo configurado com duração e preço
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
-          <div className="flex items-center justify-between text-stone-500">
-            <span className="text-xs font-medium uppercase tracking-wide">
-              Profissionais
-            </span>
-            <Users className="h-4 w-4 text-teal-700" />
-          </div>
-          <p className="mt-2 text-2xl font-bold text-stone-900">
-            {profissionais.filter((p) => p.ativo).length}
-          </p>
-          <p className="mt-1 text-xs text-stone-500">
-            Escalas semanais e pausas definidas
-          </p>
-        </div>
-      </section>
-
-      <section className="rounded-2xl border border-stone-200 bg-white p-6">
-        <div className="mb-4 flex items-center justify-between">
-          <div>
-            <h2 className="text-lg font-semibold text-stone-900">
-              Próximos horários de hoje
+        <section className="mt-24">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+              Estrutura comercial preparada para crescer com sua empresa
             </h2>
-            <p className="text-xs text-stone-500">
-              Resumo rápido dos atendimentos cadastrados para hoje
+            <p className="mt-2 text-sm text-zinc-600">
+              Três planos configuráveis com limites controlados diretamente no
+              backend. Valores comerciais definidos posteriormente na plataforma.
             </p>
           </div>
-          <Link
-            href="/agenda"
-            className="text-sm font-medium text-teal-700 hover:underline"
-          >
-            Gerenciar todos
-          </Link>
-        </div>
 
-        {agendamentosHoje.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-stone-200 p-6 text-center text-sm text-stone-500">
-            Nenhum agendamento ativo para hoje.
-          </p>
-        ) : (
-          <div className="divide-y divide-stone-100">
-            {agendamentosHoje.slice(0, 5).map((ag) => {
-              const prof = profissionais.find((p) => p.id === ag.profissionalId);
-              const serv = servicos.find((s) => s.id === ag.servicoId);
-
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {planos.map((plano) => {
+              const destaque = plano.codigo === "profissional";
               return (
                 <div
-                  key={ag.id}
-                  className="flex flex-wrap items-center justify-between gap-3 py-3"
+                  key={plano.codigo}
+                  className={`flex flex-col justify-between rounded-2xl border p-6 ${
+                    destaque
+                      ? "border-blue-600 bg-zinc-950 text-white"
+                      : "border-zinc-200 bg-white text-zinc-950"
+                  }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="rounded-lg bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-800">
-                      {formatHourFromIso(ag.inicio)} – {formatHourFromIso(ag.fim)}
-                    </span>
-                    <div>
-                      <p className="text-sm font-medium text-stone-900">
-                        {ag.clienteNome}
-                      </p>
-                      <p className="text-xs text-stone-500">
-                        {serv?.nome ?? "Serviço"} • {prof?.nome ?? "Profissional"}
-                      </p>
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`text-xs font-bold tracking-widest uppercase ${
+                          destaque ? "text-blue-400" : "text-blue-600"
+                        }`}
+                      >
+                        {plano.nome}
+                      </span>
+                      {destaque && (
+                        <span className="rounded-full bg-blue-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                          Mais escolhido
+                        </span>
+                      )}
                     </div>
+                    <p
+                      className={`mt-2 text-sm ${
+                        destaque ? "text-zinc-300" : "text-zinc-600"
+                      }`}
+                    >
+                      {plano.subtitulo}
+                    </p>
+
+                    <ul className="mt-6 space-y-2.5 text-sm">
+                      {plano.destaques.map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <Check
+                            className={`mt-0.5 h-4 w-4 shrink-0 ${
+                              destaque ? "text-blue-400" : "text-blue-600"
+                            }`}
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm font-medium text-stone-700">
-                      {formatCurrencyBRL(ag.valorCentavos)}
-                    </span>
-                    <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-800">
-                      {STATUS_LABELS[ag.status]}
-                    </span>
-                  </div>
+
+                  <Link
+                    href="/cadastro"
+                    className={`mt-8 inline-flex w-full items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
+                      destaque
+                        ? "bg-blue-600 text-white hover:bg-blue-700"
+                        : "border border-zinc-300 bg-white text-zinc-950 hover:bg-zinc-50"
+                    }`}
+                  >
+                    Começar com {plano.nome}
+                  </Link>
                 </div>
               );
             })}
           </div>
-        )}
-      </section>
+        </section>
+      </main>
+
+      <footer className="border-t border-zinc-200 bg-zinc-50 py-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
+          <VazLogo compact />
+          <p className="text-xs text-zinc-500">
+            VAZ Technologies — VAZ Agendamento. Fuso horário America/Sao_Paulo.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
