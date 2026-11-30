@@ -11,6 +11,7 @@ export interface PlanDefinition {
   codigo: PlanoCodigo;
   nome: string;
   subtitulo: string;
+  precoMensal: number; // em reais (BRL)
   limiteProfissionais: number;
   limiteMensagensMes: number;
   permiteRelatorios: boolean;
@@ -25,6 +26,7 @@ export const PLANS_CATALOG: Record<PlanoCodigo, PlanDefinition> = {
     codigo: "essencial",
     nome: "Essencial",
     subtitulo: "Para profissionais autônomos",
+    precoMensal: 49,
     limiteProfissionais: 1,
     limiteMensagensMes: 100,
     permiteRelatorios: false,
@@ -44,6 +46,7 @@ export const PLANS_CATALOG: Record<PlanoCodigo, PlanDefinition> = {
     codigo: "profissional",
     nome: "Profissional",
     subtitulo: "Para negócios em crescimento",
+    precoMensal: 99,
     limiteProfissionais: 3,
     limiteMensagensMes: 500,
     permiteRelatorios: true,
@@ -62,6 +65,7 @@ export const PLANS_CATALOG: Record<PlanoCodigo, PlanDefinition> = {
     codigo: "equipe",
     nome: "Equipe",
     subtitulo: "Para salões, clínicas e barbearias completas",
+    precoMensal: 199,
     limiteProfissionais: 10,
     limiteMensagensMes: 2000,
     permiteRelatorios: true,

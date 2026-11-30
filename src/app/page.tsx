@@ -139,6 +139,23 @@ export default function LandingPage() {
                       {plano.subtitulo}
                     </p>
 
+                    <div className="mt-5">
+                      <span
+                        className={`text-4xl font-black ${
+                          destaque ? "text-white" : "text-zinc-950"
+                        }`}
+                      >
+                        R${plano.precoMensal}
+                      </span>
+                      <span
+                        className={`ml-1 text-sm ${
+                          destaque ? "text-zinc-400" : "text-zinc-500"
+                        }`}
+                      >
+                        /mês
+                      </span>
+                    </div>
+
                     <ul className="mt-6 space-y-2.5 text-sm">
                       {plano.destaques.map((item) => (
                         <li key={item} className="flex items-start gap-2">
